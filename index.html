@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveRugby — Assistance</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #0a3a1a;
+            --green-mid: #14632e;
+            --green-light: #1e8c42;
+            --green-accent: #2ecc71;
+            --gold: #f0c040;
+            --gold-light: #fde68a;
+            --white: #ffffff;
+            --gray-50: #f8faf9;
+            --gray-100: #f0f4f1;
+            --gray-200: #dce5de;
+            --gray-400: #94a89a;
+            --gray-600: #5a6d5e;
+            --gray-800: #2d3830;
+            --red: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 50%, var(--green-light) 100%);
+            padding: 2.5rem 1.5rem 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.02) 20px,
+                rgba(255,255,255,0.02) 40px
+            );
+            animation: moveStripes 20s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem 0.4rem 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .logo-emoji {
+            font-size: 1.6rem;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.75);
+            font-size: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 540px;
+            margin: -2rem auto 2rem;
+            padding: 0 1.25rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem 1.75rem;
+            box-shadow: 
+                0 4px 6px rgba(0,0,0,0.04),
+                0 12px 24px rgba(0,0,0,0.06),
+                0 0 0 1px rgba(0,0,0,0.03);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.2px;
+        }
+
+        .required::after {
+            content: ' *';
+            color: var(--red);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--gray-800);
+            background: var(--gray-100);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background: var(--white);
+            border-color: var(--green-accent);
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.12);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a89a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+            line-height: 1.6;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 0.9rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+            margin-top: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(20, 99, 46, 0.35);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-message h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            color: var(--green-mid);
+            margin-bottom: 0.5rem;
+        }
+
+        .success-message p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--gray-400);
+            font-size: 0.8rem;
+        }
+
+        .footer a {
+            color: var(--green-light);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .form-card {
+                padding: 1.5rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <span class="logo-emoji">🏉</span>
+                <span class="logo-text">LiveRugby</span>
+            </div>
+            <h1>Centre d'assistance</h1>
+            <p>Un problème ? Une question ? Notre équipe est là pour vous aider.</p>
+        </div>
+    </header>
+
+    <div class="form-container">
+        <div class="form-card">
+            <form id="supportForm" class="support-form">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prenom" class="required">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nom" class="required">Nom</label>
+                        <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="required">Adresse e-mail</label>
+                    <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pseudo">Pseudo dans l'application</label>
+                    <input type="text" id="pseudo" name="pseudo" placeholder="Votre pseudo LiveRugby">
+                </div>
+
+                <div class="form-group">
+                    <label for="objet" class="required">Objet</label>
+                    <select id="objet" name="objet" required>
+                        <option value="" disabled selected>Sélectionnez un objet</option>
+                        <option value="bug">🐛 Signaler un bug</option>
+                        <option value="abonnement">👑 Problème d'abonnement</option>
+                        <option value="compte">👤 Problème de compte</option>
+                        <option value="notification">🔔 Problème de notifications</option>
+                        <option value="live-activity">📱 Problème Live Activity</option>
+                        <option value="widget">📲 Problème Widget</option>
+                        <option value="suggestion">💡 Suggestion d'amélioration</option>
+                        <option value="autre">📝 Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description" class="required">Description du problème</label>
+                    <textarea id="description" name="description" placeholder="Décrivez votre problème en détail : que s'est-il passé, quand, sur quel écran..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    ✉️ Envoyer ma demande
+                </button>
+            </form>
+
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">✅</div>
+                <h3>Message envoyé !</h3>
+                <p>Merci pour votre message. Notre équipe vous répondra dans les plus brefs délais à l'adresse e-mail indiquée.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        © 2025 LiveRugby — Philou93 · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d'utilisation</a> · <a href="mailto:liverugby.support@cjp93.com">liverugby.support@cjp93.com</a>
+    </footer>
+
+    <script>
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const prenom = document.getElementById('prenom').value;
+            const nom = document.getElementById('nom').value;
+            const email = document.getElementById('email').value;
+            const pseudo = document.getElementById('pseudo').value || 'Non renseigné';
+            const objet = document.getElementById('objet');
+            const objetText = objet.options[objet.selectedIndex].text;
+            const description = document.getElementById('description').value;
+
+            const subject = encodeURIComponent(`[LiveRugby Support] ${objetText}`);
+            const body = encodeURIComponent(
+                `Prénom : ${prenom}\n` +
+                `Nom : ${nom}\n` +
+                `E-mail : ${email}\n` +
+                `Pseudo : ${pseudo}\n` +
+                `Objet : ${objetText}\n\n` +
+                `Description :\n${description}`
+            );
+
+            // Ouvrir le client mail
+            window.location.href = `mailto:liverugby.support@cjp93.com?subject=${subject}&body=${body}`;
+
+            // Afficher le message de succès
+            document.querySelector('.support-form').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+        });
+    </script>
+
+</body>
+</html>
